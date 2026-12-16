@@ -267,37 +267,6 @@ onMounted(() => resume() || newGame(false))
 
 <template>
   <section class="play">
-    <div v-if="showSetup" class="backdrop" @click="showSetup = false"></div>
-    <div class="panel setup" :class="{ open: showSetup }">
-      <div class="field">
-        <span class="label">難度</span>
-        <div class="seg">
-          <button
-            v-for="l in LEVELS"
-            :key="l.id"
-            :class="{ on: settings.level === l.id }"
-            :title="l.desc"
-            @click="settings.level = l.id"
-          >
-            {{ l.name }}
-          </button>
-        </div>
-      </div>
-      <div class="field">
-        <span class="label">你執</span>
-        <div class="seg">
-          <button :class="{ on: settings.side === RED }" @click="settings.side = RED">紅（先）</button>
-          <button :class="{ on: settings.side === BLACK }" @click="settings.side = BLACK">黑（後）</button>
-        </div>
-      </div>
-      <label class="check" title="走出失誤等級以上的棋時，教練會先問你要不要收回">
-        <input v-model="settings.warn" type="checkbox" />
-        教練即時提醒
-      </label>
-      <button class="btn primary" @click="newGame()">開新的一盤</button>
-    </div>
-    <p v-if="!over && ownMoves > 0 && (settings.level !== cur.level || settings.side !== cur.side)" class="note">設定會在下一盤生效。</p>
-
     <div class="arena">
       <div class="board-wrap">
         <div class="status" :class="{ alert: checked && myTurn, done: over }">
@@ -320,6 +289,9 @@ onMounted(() => resume() || newGame(false))
           <button class="btn" :disabled="!myTurn || !ownMoves" @click="takeBack">悔棋</button>
           <button class="btn" :disabled="!!over || !ownMoves" @click="resign">認輸</button>
         </div>
+      </div>
+
+      <aside class="side">
         <div v-if="over" class="panel result">
           <h3>{{ over.title }}</h3>
           <template v-if="over.saved">
@@ -342,9 +314,36 @@ onMounted(() => resume() || newGame(false))
             </div>
           </template>
         </div>
-      </div>
-
-      <aside class="side">
+        <div v-if="showSetup" class="backdrop" @click="showSetup = false"></div>
+        <div class="panel setup" :class="{ open: showSetup }">
+          <div class="field">
+            <span class="label">難度</span>
+            <div class="seg">
+              <button
+                v-for="l in LEVELS"
+                :key="l.id"
+                :class="{ on: settings.level === l.id }"
+                :title="l.desc"
+                @click="settings.level = l.id"
+              >
+                {{ l.name }}
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">你執</span>
+            <div class="seg">
+              <button :class="{ on: settings.side === RED }" @click="settings.side = RED">紅（先）</button>
+              <button :class="{ on: settings.side === BLACK }" @click="settings.side = BLACK">黑（後）</button>
+            </div>
+          </div>
+          <label class="check" title="走出失誤等級以上的棋時，教練會先問你要不要收回">
+            <input v-model="settings.warn" type="checkbox" />
+            教練即時提醒
+          </label>
+          <button class="btn primary" @click="newGame()">開新的一盤</button>
+        </div>
+        <p v-if="!over && ownMoves > 0 && (settings.level !== cur.level || settings.side !== cur.side)" class="note">設定會在下一盤生效。</p>
         <div v-if="coach?.text" class="panel coach" :class="'sev' + coach.sev">
           <div class="coach-head">教練</div>
           <p>{{ coach.text }}</p>

@@ -1,6 +1,6 @@
 <script setup>
 // 覆盤：一步一步重播舊對局，看教練當時的評語與建議著法
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import Board from './Board.vue'
 import { Position, BLACK, RED } from '../engine/rules.js'
 import { LEVELS } from '../engine/search.js'
@@ -75,6 +75,17 @@ function nextError() {
     if (moves[i].j?.sev >= 2) return go(i + 1)
   }
 }
+// 電腦上用方向鍵翻棋譜
+function onKey(e) {
+  if (!game.value || e.ctrlKey || e.altKey || e.metaKey) return
+  const to = { ArrowLeft: idx.value - 1, ArrowRight: idx.value + 1, Home: 0, End: game.value.moves.length }[e.key]
+  if (to === undefined) return
+  e.preventDefault()
+  go(to)
+}
+onMounted(() => window.addEventListener('keydown', onKey))
+onUnmounted(() => window.removeEventListener('keydown', onKey))
+
 function remove() {
   if (!window.confirm('刪除這盤紀錄？刪掉後不會再列入棋路統計。')) return
   emit('remove', gid.value)
@@ -137,7 +148,7 @@ function remove() {
         <aside class="side">
           <div class="panel coach" :class="'sev' + (item?.j?.sev ?? 0)">
             <div class="coach-head wide-only">教練</div>
-            <p v-if="!item">按「下一步」開始重播，或按「下一個失誤」直接跳到該檢討的地方。</p>
+            <p v-if="!item">按「下一步」（電腦可用鍵盤左右鍵）開始重播，或按「下一個失誤」直接跳到該檢討的地方。</p>
             <p v-else-if="item.by === 'a'">對手走「{{ item.n }}」。</p>
             <template v-else>
               <p>你走「{{ item.n }}」。</p>
