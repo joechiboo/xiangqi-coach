@@ -396,6 +396,10 @@ main {
 }
 
 /* 覆盤 */
+/* 小筆電上棋盤較窄，五個按鈕也要排在同一行 */
+.review .actions .btn {
+  padding-inline: 9px;
+}
 .review .arena {
   --board-w: clamp(300px, calc((100dvh - 205px) * 0.9026), 760px);
 }
