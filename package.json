@@ -1,0 +1,22 @@
+{
+  "name": "xiangqi-coach",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "象棋教練：三種難度對弈，記住你的棋路並指出怎麼下能提升勝率",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.7",
+    "vite-plugin-pwa": "^1.3.0",
+    "vitest": "^4.1.8"
+  }
+}
