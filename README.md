@@ -95,9 +95,9 @@ tests/engine.test.js
 
 ## 部署
 
-推上 main 會自動跑測試與建置（`.github/workflows/deploy.yml`）。發佈到 GitHub Pages 的步驟只在 repo 是 public 時執行，另外要到 Settings → Pages 把來源設成 GitHub Actions。
+推上 main 會自動跑測試與建置，通過後發佈到 GitHub Pages（`.github/workflows/deploy.yml`）。發佈的步驟只在 repo 是 public 時執行；改回 private 就只剩測試與建置。
 
-目前狀態（2026-12-17）：repo 是 private，還沒有公開網址。
+公開網址：<https://joechiboo.github.io/xiangqi-coach/>（2026-12-18 起）。
 
 ## 修改時要注意
 
